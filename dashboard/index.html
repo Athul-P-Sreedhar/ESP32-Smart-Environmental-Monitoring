@@ -5,55 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Environmental Monitoring</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Smart Environmental Monitoring</h1>
-    <p>ESP32 Based IoT Monitoring System</p>
-    <span id="connectionStatus" class="offline">Connecting...</span>
-  </header>
 
-  <main>
-    <section class="cards">
+  <div class="container">
+    <h1>Smart Environmental Monitoring System</h1>
+    <p class="subtitle">ESP32 Based IoT Monitoring Dashboard</p>
+
+    <div class="cards">
       <div class="card">
-        <h2>Temperature</h2>
-        <p id="temperature">-- °C</p>
+        <h3>Temperature</h3>
+        <div class="value" id="temperature">-- °C</div>
       </div>
+
       <div class="card">
-        <h2>Humidity</h2>
-        <p id="humidity">-- %</p>
+        <h3>Humidity</h3>
+        <div class="value" id="humidity">-- %</div>
       </div>
+
       <div class="card">
-        <h2>Light Intensity</h2>
-        <p id="light">-- %</p>
+        <h3>Light Intensity</h3>
+        <div class="value" id="light">-- %</div>
       </div>
+
       <div class="card">
-        <h2>LED Status</h2>
-        <p id="ledStatus">--</p>
+        <h3>LED Status</h3>
+        <div class="value" id="led">--</div>
       </div>
-    </section>
+    </div>
 
-    <section class="chart-container">
-      <h2>Environmental Readings</h2>
-      <canvas id="historyChart"></canvas>
-    </section>
+    <div class="panel">
+      <h2>Sensor History</h2>
+      <canvas id="sensorChart"></canvas>
+    </div>
 
-    <section class="details">
-      <h2>Device Information</h2>
-      <p>Device: ESP32 DevKit V1</p>
-      <p>Communication: MQTT</p>
-      <p>Update Interval: 5 seconds</p>
-      <p>Last Update: <span id="lastUpdate">Waiting for data</span></p>
-      <p>Device Uptime: <span id="uptime">--</span></p>
-    </section>
-  </main>
+    <div class="panel">
+      <h3>MQTT Connection</h3>
+      <p id="status">Connecting...</p>
+    </div>
+  </div>
 
-  <footer>
-    <p>UpStartInterns Embedded Systems and IoT - Task 04</p>
-  </footer>
-
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="script.js"></script>
+
 </body>
 </html>
